@@ -123,8 +123,7 @@ function home(){cur=null;stop();document.getElementById('homeBtn').classList.add
  app.innerHTML=`<div class="hero"><div class="big">${emo('🔥')}</div><div style="flex:1;min-width:220px"><h2>Дванадцять місяців</h2><p>Словацька народна казка. Ігри та завдання для уроку.</p></div>
  <button class="btn" style="background:var(--o)" onclick="toggleStory()">${emo('🔊')} Послухати казку</button></div>
  <div class="story hide" id="story"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><b>Коротко про казку</b>${say(D.story)}</div><p>${D.story}</p></div>
- <div class="grid">${GAMES.map(g=>`<div class="lvl" onclick="start('${g.id}')"><div class="ic">${emo(g.ic)}</div><h3>${g.t}</h3><p>${g.d}</p>${g.id==='wheel'?'':`<div class="stars">${stars(S[g.id]||0)}</div>`}</div>`).join('')}</div>
- <div class="note"><b>Для вчителя:</b> можна показувати на екрані всьому класу або давати дітям на планшетах. Кнопка з динаміком озвучує запитання. «Колесо питань» для обговорення вголос.</div>`}
+ <div class="grid">${GAMES.map(g=>`<div class="lvl" onclick="start('${g.id}')"><div class="ic">${emo(g.ic)}</div><h3>${g.t}</h3><p>${g.d}</p>${g.id==='wheel'?'':`<div class="stars">${stars(S[g.id]||0)}</div>`}</div>`).join('')}</div>`}
 function toggleStory(){const s=document.getElementById('story');s.classList.toggle('hide');if(!s.classList.contains('hide'))play(D.story);else stop()}
 
 function start(id){stop();document.getElementById('homeBtn').classList.remove('hide');const g=GAMES.find(x=>x.id===id);cur={id,g,rounds:GEN[id](),i:0,err:0,lock:false};next()}
