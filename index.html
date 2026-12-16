@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Дванадцять місяців: ігри за казкою</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<script src="data.js"></script>
+<script src="audio.js"></script>
+<style>
+:root{--bg:#eef4ff;--ink:#22223b;--b:#3a56d4;--g:#2bb673;--r:#ef476f;--o:#ff9f1c;--sh:0 6px 0 rgba(34,34,59,.14)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;user-select:none}
+header{display:flex;align-items:center;gap:12px;padding:12px 18px;background:#1d2b64;color:#fff;position:sticky;top:0;z-index:5}
+header h1{font-size:20px;margin:0;flex:1}
+.btn{border:0;border-radius:16px;padding:11px 18px;font:inherit;font-weight:800;font-size:18px;cursor:pointer;background:var(--b);color:#fff;box-shadow:var(--sh)}
+.btn:active{transform:translateY(3px)}
+.btn.ghost{background:#fff;color:var(--b)}
+.wrap{max-width:980px;margin:0 auto;padding:18px}
+.em{height:1.1em;width:auto;vertical-align:-0.18em}
+.hero{background:linear-gradient(135deg,#1d2b64,#3a56d4);color:#fff;border-radius:28px;padding:22px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.hero h2{margin:0 0 6px;font-size:32px}
+.hero p{margin:0;opacity:.9}
+.hero .big{font-size:64px}
+.story{background:#fff;border-radius:22px;padding:16px 20px;box-shadow:var(--sh);margin-top:16px;font-size:19px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:16px;margin-top:16px}
+.lvl{background:#fff;border-radius:22px;padding:16px;box-shadow:var(--sh);cursor:pointer;position:relative;overflow:hidden}
+.lvl .ic{font-size:40px}
+.lvl h3{margin:6px 0 4px;font-size:21px}
+.lvl p{margin:0;color:#5c5f7a;font-size:15px}
+.lvl .stars{margin-top:8px;font-size:20px}
+.star{color:#d5d9e6}.star.on{color:#ffc300}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.top h2{flex:1;margin:0;font-size:24px}
+.prog{height:14px;background:#d5dcf0;border-radius:10px;overflow:hidden;margin-bottom:16px}
+.prog i{display:block;height:100%;background:var(--g);width:0;transition:width .3s}
+.card{background:#fff;border-radius:26px;box-shadow:var(--sh);padding:22px;text-align:center}
+.q{font-size:30px;font-weight:900;line-height:1.3}
+.say{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:var(--o);border:0;cursor:pointer;box-shadow:var(--sh);vertical-align:middle;margin-left:8px}
+.say svg{width:28px;height:28px;fill:#fff}
+.opts{display:grid;gap:12px;margin-top:18px}
+.opt{border:0;border-radius:20px;background:#fff;box-shadow:var(--sh);font:inherit;font-size:24px;font-weight:800;padding:16px;cursor:pointer;color:var(--ink)}
+.opts.c3 .opt:nth-child(1){background:#ffe3ea}.opts.c3 .opt:nth-child(2){background:#e3f0ff}.opts.c3 .opt:nth-child(3){background:#fff3d6}
+.opt.right{background:var(--g)!important;color:#fff}
+.yn{display:flex;gap:16px;justify-content:center;margin-top:20px}
+.yn .opt{min-width:150px;color:#fff;font-size:30px}
+.yn .y{background:var(--g)}.yn .n{background:var(--r)}
+.shake{animation:sh .35s}
+@keyframes sh{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.match .colm{display:grid;gap:12px}
+.mi{background:#fff;border-radius:18px;box-shadow:var(--sh);padding:16px 10px;font-size:22px;font-weight:800;text-align:center;cursor:pointer;border:4px solid transparent}
+.mi.sel{border-color:var(--b)}
+.mi.done{background:var(--g);color:#fff;cursor:default}
+.ord .mi{text-align:left}
+.done-list{display:grid;gap:8px;margin-bottom:14px}
+.done-list div{background:#dff5e9;border-radius:14px;padding:10px 14px;font-weight:800;font-size:19px;text-align:left}
+.done-list b{display:inline-block;width:30px;color:var(--g)}
+.pool{display:grid;gap:10px}
+.pool.months{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.bigword{font-size:54px;font-weight:900;margin:10px 0}
+.buckets{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+.bucket{border-radius:22px;padding:14px;color:#fff;font-weight:900;font-size:24px;cursor:pointer;box-shadow:var(--sh);min-height:110px}
+.bucket small{display:block;font-size:16px;font-weight:700;opacity:.95;margin-top:6px}
+.slots{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0}
+.slot{width:56px;height:66px;border-radius:14px;border:4px dashed #b8c1dc;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;background:#fff}
+.slot.f{border-style:solid;border-color:var(--g)}
+.tiles{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.tile{width:62px;height:66px;border:0;border-radius:16px;background:#fff3d6;box-shadow:var(--sh);font:inherit;font-size:34px;font-weight:900;cursor:pointer;color:var(--ink)}
+.blank{display:inline-block;min-width:120px;border-bottom:4px solid var(--b);color:var(--g)}
+.wheelbox{display:flex;flex-direction:column;align-items:center;gap:16px}
+#wheel{width:min(86vw,420px);height:min(86vw,420px);border-radius:50%;box-shadow:0 10px 0 rgba(34,34,59,.15);transition:transform 4s cubic-bezier(.17,.67,.2,1)}
+.pointer{width:0;height:0;border-left:18px solid transparent;border-right:18px solid transparent;border-top:34px solid var(--r);margin-bottom:-22px;z-index:2;position:relative}
+.wq{font-size:28px;font-weight:900;min-height:80px;text-align:center}
+.win{text-align:center;padding:30px 10px}.win h2{font-size:38px;margin:10px 0}.win .stars{font-size:66px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) scale(.8);background:var(--g);color:#fff;font-weight:900;font-size:28px;padding:12px 26px;border-radius:20px;opacity:0;transition:all .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translateX(-50%) scale(1)}.toast.bad{background:var(--r)}
+canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:8}
+.hide{display:none!important}
+.note{background:#fff8e1;border-radius:16px;padding:12px 16px;color:#6b5a2c;font-size:15px;margin-top:18px}
+@media(max-width:560px){.q{font-size:24px}.opt{font-size:20px}.mi{font-size:18px;padding:12px 6px}.bigword{font-size:40px}.slot{width:42px;height:52px;font-size:28px}.tile{width:50px;height:54px;font-size:28px}.hero h2{font-size:26px}}
+</style>
+</head>
+<body>
+<header><h1>Дванадцять місяців</h1><button class="btn ghost hide" id="homeBtn" onclick="home()">Меню</button></header>
+<div class="wrap" id="app"></div>
+<div class="toast" id="toast"></div>
+<canvas id="cf"></canvas>
+<script>
+const D=window.DATA;
+const SPK='<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+function emo(t){return [...t].map(ch=>{const c=ch.codePointAt(0);if(c===0xfe0f)return '';return c>0x2000?`<img class="em" alt="" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/${c.toString(16)}.svg">`:ch}).join('')}
+const audio=new Audio();
+function play(t){const f=(window.AUDIO||{})[t];if(!f)return;audio.src=f;audio.play().catch(()=>{})}
+function stop(){audio.pause()}
+const say=t=>`<button class="say" onclick="play(${JSON.stringify(t).replace(/"/g,'&quot;')})">${SPK}</button>`;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+let ac;function beep(ok){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);const t=ac.currentTime;
+ if(ok){o.frequency.setValueAtTime(660,t);o.frequency.setValueAtTime(880,t+.1)}else{o.type='square';o.frequency.setValueAtTime(200,t)}g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.start(t);o.stop(t+.3)}catch(e){}}
+function toast(m,bad){const e=document.getElementById('toast');e.textContent=m;e.className='toast on'+(bad?' bad':'');clearTimeout(e._t);e._t=setTimeout(()=>e.className='toast',900)}
+function good(){beep(1);toast(pick(["Молодець!","Супер!","Так!","Чудово!"]))}
+function bad(el){beep(0);toast("Ще раз!",1);if(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}if(cur)cur.err++}
+function confetti(){const c=document.getElementById('cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const cols=['#ef476f','#ff9f1c','#2bb673','#3a56d4','#ffc300','#5aa9e6'];
+ let P=Array.from({length:140},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,r:5+Math.random()*7,c:pick(cols),vy:2+Math.random()*4,vx:-2+Math.random()*4,a:Math.random()*6}));let f=0;
+ (function t(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.y+=p.vy;p.x+=p.vx;p.a+=.1;x.fillStyle=p.c;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6);x.restore()});if(++f<170)requestAnimationFrame(t);else x.clearRect(0,0,c.width,c.height)})()}
+const stars=n=>[1,2,3].map(i=>`<span class="star ${i<=n?'on':''}">★</span>`).join('');
+let S=JSON.parse(localStorage.getItem('kazka12')||'{}'),cur=null;
+const app=document.getElementById('app');
+
+const GAMES=[
+ {id:"quiz",ic:"❓",t:"Вікторина",d:"10 запитань за казкою."},
+ {id:"tf",ic:"✅",t:"Правда чи ні?",d:"Так було в казці чи ні?"},
+ {id:"match",ic:"🔗",t:"Знайди пару",d:"Місяць і його подарунок, герой і його характер."},
+ {id:"order",ic:"🔢",t:"По порядку",d:"Події казки і місяці року."},
+ {id:"sort",ic:"🍂",t:"Пори року",d:"Розклади 12 місяців за порами року."},
+ {id:"anagram",ic:"🔤",t:"Збери слово",d:"Слова з казки з розсипаних літер."},
+ {id:"fill",ic:"✏️",t:"Встав слово",d:"Якого слова бракує в реченні?"},
+ {id:"wheel",ic:"🎡",t:"Колесо питань",d:"Крути колесо й відповідай уголос."}
+];
+
+function home(){cur=null;stop();document.getElementById('homeBtn').classList.add('hide');
+ app.innerHTML=`<div class="hero"><div class="big">${emo('🔥')}</div><div style="flex:1;min-width:220px"><h2>Дванадцять місяців</h2><p>Словацька народна казка. Ігри та завдання для уроку.</p></div>
+ <button class="btn" style="background:var(--o)" onclick="toggleStory()">${emo('🔊')} Послухати казку</button></div>
+ <div class="story hide" id="story"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><b>Коротко про казку</b>${say(D.story)}</div><p>${D.story}</p></div>
+ <div class="grid">${GAMES.map(g=>`<div class="lvl" onclick="start('${g.id}')"><div class="ic">${emo(g.ic)}</div><h3>${g.t}</h3><p>${g.d}</p>${g.id==='wheel'?'':`<div class="stars">${stars(S[g.id]||0)}</div>`}</div>`).join('')}</div>
+ <div class="note"><b>Для вчителя:</b> можна показувати на екрані всьому класу або давати дітям на планшетах. Кнопка з динаміком озвучує запитання. «Колесо питань» для обговорення вголос.</div>`}
+function toggleStory(){const s=document.getElementById('story');s.classList.toggle('hide');if(!s.classList.contains('hide'))play(D.story);else stop()}
+
+function start(id){stop();document.getElementById('homeBtn').classList.remove('hide');const g=GAMES.find(x=>x.id===id);cur={id,g,rounds:GEN[id](),i:0,err:0,lock:false};next()}
+function frame(inner,extra=''){const p=cur.rounds.length?cur.i/cur.rounds.length*100:0;
+ app.innerHTML=`<div class="top"><h2>${emo(cur.g.ic)} ${cur.g.t}</h2><b style="color:#5c5f7a">${Math.min(cur.i+1,cur.rounds.length)} / ${cur.rounds.length}</b></div><div class="prog"><i style="width:${p}%"></i></div>${inner}`}
+function next(){if(cur.i>=cur.rounds.length)return finish();RENDER[cur.id](cur.rounds[cur.i])}
+function advance(d=800){if(!cur||cur.lock)return;cur.lock=true;const c=cur;setTimeout(()=>{if(cur!==c)return;c.lock=false;c.i++;next()},d)}
+document.addEventListener('click',e=>{if(cur&&cur.lock&&e.target.closest('.opt,.mi,.tile,.bucket')){e.stopPropagation();e.preventDefault()}},true);
+function finish(){const n=cur.err<=1?3:cur.err<=4?2:1;S[cur.id]=Math.max(S[cur.id]||0,n);localStorage.setItem('kazka12',JSON.stringify(S));confetti();const id=cur.id;
+ app.innerHTML=`<div class="win"><div class="stars">${stars(n)}</div><h2>Готово!</h2><p style="font-size:20px">Помилок: ${cur.err}</p><div class="yn"><button class="btn" onclick="start('${id}')">Ще раз</button><button class="btn ghost" onclick="home()">До меню</button></div></div>`}
+
+const GEN={
+ quiz:()=>D.quiz.map(([q,o])=>({q,ans:o[0],opts:shuffle(o)})),
+ tf:()=>shuffle(D.tf),
+ match:()=>D.match,
+ order:()=>D.order,
+ sort:()=>shuffle(D.seasons.flatMap(s=>s[3].map(m=>({m,s:s[0]})))),
+ anagram:()=>shuffle(D.anagram),
+ fill:()=>D.fill.map(([s,a,w])=>({s,a,opts:shuffle([a,...w])})),
+ wheel:()=>[1]
+};
+const RENDER={
+ quiz(r){frame(`<div class="card"><div class="q">${r.q}${say(r.q)}</div><div class="opts c3">${r.opts.map(o=>`<button class="opt" data-o="${o}">${o}</button>`).join('')}</div></div>`);play(r.q);
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(b.dataset.o===r.ans){b.classList.add('right');good();advance(1000)}else bad(b)})},
+ tf([s,a]){frame(`<div class="card"><div class="q">${s}${say(s)}</div><div class="yn"><button class="opt y" data-a="1">Так</button><button class="opt n" data-a="0">Ні</button></div></div>`);play(s);
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(+b.dataset.a===a){good();advance(900)}else bad(b)})},
+ match(r){const L=shuffle(r.pairs.map(p=>p[0])),R=shuffle(r.pairs.map(p=>p[1]));const map=Object.fromEntries(r.pairs);let sel=null,left=r.pairs.length;
+  frame(`<div class="q" style="margin-bottom:14px">${r.t}</div><div class="match"><div class="colm">${L.map(x=>`<div class="mi" data-l="${x}">${emo(x)}</div>`).join('')}</div><div class="colm">${R.map(x=>`<div class="mi" data-r="${x}">${emo(x)}</div>`).join('')}</div></div><p style="text-align:center;color:#5c5f7a">Натисни ліворуч, потім праворуч.</p>`);
+  app.querySelectorAll('[data-l]').forEach(e=>e.onclick=()=>{if(e.classList.contains('done'))return;app.querySelectorAll('[data-l]').forEach(x=>x.classList.remove('sel'));e.classList.add('sel');sel=e});
+  app.querySelectorAll('[data-r]').forEach(e=>e.onclick=()=>{if(e.classList.contains('done'))return;if(!sel){toast('Спочатку ліворуч',1);return}
+   if(map[sel.dataset.l]===e.dataset.r){sel.classList.remove('sel');sel.classList.add('done');e.classList.add('done');sel=null;beep(1);if(--left===0){good();advance(1100)}}else bad(e)})},
+ order(r){let pos=0;const isM=r.items.length>8;
+  frame(`<div class="q" style="margin-bottom:14px">${r.t}</div><div class="done-list" id="dl"></div><div class="pool ord ${isM?'months':''}">${shuffle(r.items).map(x=>`<div class="mi" data-x="${x}">${x}</div>`).join('')}</div>`);
+  app.querySelectorAll('.mi').forEach(e=>e.onclick=()=>{if(e.dataset.x===r.items[pos]){pos++;document.getElementById('dl').insertAdjacentHTML('beforeend',`<div><b>${pos}.</b>${e.dataset.x}</div>`);e.remove();beep(1);if(pos===r.items.length){good();advance(1300)}}else bad(e)})},
+ sort(r){if(!cur.bk)cur.bk={};frame(`<div class="card"><div style="color:#5c5f7a;font-weight:800">До якої пори року належить місяць?</div><div class="bigword">${r.m}</div>
+  <div class="buckets">${D.seasons.map(([n,ic,col])=>`<div class="bucket" data-s="${n}" style="background:${col}">${emo(ic)} ${n}<small>${(cur.bk[n]||[]).join(', ')}</small></div>`).join('')}</div></div>`);
+  app.querySelectorAll('.bucket').forEach(b=>b.onclick=()=>{if(b.dataset.s===r.s){(cur.bk[r.s]=cur.bk[r.s]||[]).push(r.m);b.querySelector('small').textContent=cur.bk[r.s].join(', ');good();advance(700)}else bad(b)})},
+ anagram([w,ic]){const letters=shuffle([...w]);let pos=0;
+  frame(`<div class="card"><div style="font-size:70px">${emo(ic)}</div><div class="slots">${[...w].map(()=>'<div class="slot"></div>').join('')}</div><div class="tiles">${letters.map(l=>`<button class="tile" data-l="${l}">${l}</button>`).join('')}</div></div>`);
+  const slots=app.querySelectorAll('.slot');
+  app.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{if(b.dataset.l===w[pos]){slots[pos].textContent=w[pos];slots[pos].classList.add('f');pos++;b.style.visibility='hidden';b.disabled=true;beep(1);if(pos===w.length){good();advance(1200)}}else bad(b)})},
+ fill(r){const spoken=r.s.replace('___','...');frame(`<div class="card"><div class="q" id="fs">${r.s.replace('___','<span class="blank">&nbsp;</span>')}${say(spoken)}</div><div class="opts c3">${r.opts.map(o=>`<button class="opt" data-o="${o}">${o}</button>`).join('')}</div></div>`);
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(b.dataset.o===r.a){app.querySelector('.blank').textContent=r.a;b.classList.add('right');good();advance(1300)}else bad(b)})},
+ wheel(){const Q=D.wheel,n=Q.length,cols=['#ef476f','#ff9f1c','#ffd166','#2bb673','#5aa9e6','#3a56d4','#9b5de5','#f15bb5'];
+  app.innerHTML=`<div class="top"><h2>${emo('🎡')} Колесо питань</h2></div><div class="wheelbox"><div class="pointer"></div><canvas id="wheel" width="840" height="840"></canvas><button class="btn" id="spin" style="font-size:24px">Крутити!</button><div class="wq" id="wq">&nbsp;</div><div id="wsay"></div></div>`;
+  const cv=document.getElementById('wheel'),x=cv.getContext('2d'),R=420;
+  for(let i=0;i<n;i++){x.beginPath();x.moveTo(R,R);x.arc(R,R,R,(i/n)*2*Math.PI-Math.PI/2,((i+1)/n)*2*Math.PI-Math.PI/2);x.fillStyle=cols[i%cols.length];x.fill();
+   x.save();x.translate(R,R);x.rotate(((i+.5)/n)*2*Math.PI-Math.PI/2);x.fillStyle='#fff';x.font='900 64px Nunito, sans-serif';x.textAlign='right';x.fillText(String(i+1),R-40,22);x.restore()}
+  x.beginPath();x.arc(R,R,60,0,2*Math.PI);x.fillStyle='#fff';x.fill();
+  let rot=0,busy=false;document.getElementById('spin').onclick=()=>{if(busy)return;busy=true;const k=Math.random()*n|0;const target=360-((k+.5)/n)*360;rot+=360*5+((target-rot%360)+360)%360;cv.style.transform=`rotate(${rot}deg)`;
+   document.getElementById('wq').innerHTML='&nbsp;';document.getElementById('wsay').innerHTML='';
+   setTimeout(()=>{busy=false;document.getElementById('wq').textContent=`${k+1}. ${Q[k]}`;document.getElementById('wsay').innerHTML=say(Q[k]);play(Q[k]);beep(1)},4100)}}
+};
+home();
+</script>
+</body>
+</html>
